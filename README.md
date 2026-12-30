@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/srinibashsamal/odia-panji/actions/workflows/python.yml/badge.svg)](https://github.com/srinibashsamal/odia-panji/actions/workflows/python.yml)
 [![PyPI version](https://img.shields.io/pypi/v/odia-panji.svg)](https://pypi.org/project/odia-panji/)
-![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 [![GitHub Repo](https://img.shields.io/badge/GitHub-Source-black?logo=github)](https://github.com/srinibashsamal/odia-panji)
 
@@ -23,7 +23,7 @@ supported range. There are no external dependencies.
 pip install odia-panji
 ```
 
-Requires Python 3.9 or later. On Windows, use `py -m pip install odia-panji`
+Requires Python 3.10 or later. On Windows, use `py -m pip install odia-panji`
 if `pip` is not recognised.
 
 ## Quick start
