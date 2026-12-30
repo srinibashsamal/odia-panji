@@ -169,6 +169,7 @@ from .lunation import (
     tithi_span,
 )
 from .validation import parse_date, validate_supported_date, validate_year
+from .saka_civil import saka_civil_date
 
 __all__ = [
     "DateLike",
@@ -368,6 +369,9 @@ def shaka_new_year(
 
 def shaka_year(date_like: DateLike) -> int:
     """Return the Shaka (Śakābda) year, which begins at Chaitra Shukla Pratipada.
+
+    This is the lunisolar Shaka Samvat of the panchang; for the Indian
+    National Calendar see :func:`~odia_panji.saka_civil.saka_civil_date`.
 
     Args:
         date_like (DateLike): ``"dd-mm-yyyy"``, ``date`` or ``datetime``.
@@ -705,6 +709,7 @@ def convert(date_like: DateLike, inclusive_end: bool = False) -> OdiaConversion:
     era_start, era_end = odia_year_start(parsed)
     lunar = lunar_date(parsed)
     solar = odia_solar_date(parsed)
+    saka_civil = saka_civil_date(parsed)
 
     return {
         "english_date": parsed.strftime(_INPUT_DATE_FORMAT),
@@ -731,6 +736,9 @@ def convert(date_like: DateLike, inclusive_end: bool = False) -> OdiaConversion:
         "solar_day": solar.day,
         "solar_month_lunar_equivalent": solar.lunar_equivalent,
         "shakabda": shaka_year(parsed),
+        "saka_civil_year": saka_civil.year,
+        "saka_civil_month": saka_civil.month,
+        "saka_civil_day": saka_civil.day,
     }
 
 

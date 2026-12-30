@@ -8,6 +8,7 @@
 
 A pure-Python library for converting between **Gregorian dates** and the
 **traditional Odia calendar**: Utkalabda, Anka, tithi, solar month and Shakabda.
+It also converts to and from the **Indian National Calendar** (Saka civil).
 
 Sunia, tithis and sankrantis are **computed** from the positions of the Sun and
 Moon, not read from hard-coded tables, so the code works for any year in its
@@ -115,6 +116,9 @@ odia_solar_date("07-10-2026")
     "solar_day": 7,
     "solar_month_lunar_equivalent": "Aswina",
     "shakabda": 1948,
+    "saka_civil_year": 1948,
+    "saka_civil_month": "Asvina",
+    "saka_civil_day": 1,
 }
 ```
 
@@ -214,6 +218,60 @@ Every invalid input raises `OdiaCalendarError` (a subclass of `ValueError`).
 Reverse conversions raise it when no date matches, or when several do; they
 list the matching dates instead of guessing.
 
+## Indian National Calendar (Saka civil)
+
+The civil calendar used by the Government of India from 22 March 1957
+(1 Chaitra 1879 Saka). It is **not** the Shakabda of the panji:
+
+|                | Saka civil (Indian National Calendar)         | Shakabda (Shaka Samvat, panchang)           |
+| -------------- | --------------------------------------------- | ------------------------------------------- |
+| Year starts on | 1 Chaitra: 22 March (21 March in a leap year) | Chaitra Shukla Pratipada (moves every year) |
+| Months         | Fixed: 30 or 31 days                          | Lunar, with adhika months                   |
+| Day            | Day of the month                              | Tithi                                       |
+| Calculated by  | Arithmetic only                               | Astronomy (Sun and Moon)                    |
+| Function       | `saka_civil_date()`                           | `shaka_year()`                              |
+
+Both count from the same era (CE − 78), so the year numbers agree except
+between the two new-year days; the months and days belong to different systems.
+
+```python
+from odia_panji import (
+    convert,
+    english_date_from_saka_civil,
+    is_saka_civil_leap_year,
+    saka_civil_date,
+    saka_civil_new_year,
+)
+
+# English -> Saka civil
+saka_civil_date("07-10-2026")
+# SakaCivilDate(year=1948, month='Asvina', month_number=7, day=15)
+
+# Saka civil -> English (month by name or number 1-12)
+english_date_from_saka_civil(1948, "Asvina", 15)  # date(2026, 10, 7)
+english_date_from_saka_civil(1869, 5, 24)  # date(1947, 8, 15)
+
+saka_civil_new_year(2024)  # date(2024, 3, 21), a Gregorian leap year
+is_saka_civil_leap_year(1946)  # True (1946 + 78 = 2024)
+
+# The two Saka years differ between the two new-year days
+result = convert("19-03-2026")
+result["shakabda"]  # 1948 (Chaitra Shukla Pratipada was 19 March)
+result["saka_civil_year"], result["saka_civil_month"], result["saka_civil_day"]
+# (1947, 'Phalguna', 28)  (1 Chaitra is 22 March)
+```
+
+Months: Chaitra (30 days, 31 in a leap year); Vaisakha, Jyaistha, Asadha,
+Sravana, Bhadra (31 days each); Asvina, Kartika, Agrahayana, Pausa, Magha,
+Phalguna (30 days each). A Saka year is a leap year when Saka + 78 is a
+Gregorian leap year.
+
+Month names use the official national-calendar spellings, which differ from
+the panji's (`"Asvina"`, not `"Aswina"`). Every Saka civil date maps to exactly
+one English date, so there is no ambiguity. Dates before 1957 follow the same
+rules proleptically. `to_english()` covers Odia dates only; use
+`english_date_from_saka_civil()` for Saka civil dates.
+
 ## Command line
 
 ```bash
@@ -228,15 +286,16 @@ folder.
 
 ## Supported calendars
 
-| Calendar                     | What it is                                                                        | Year starts on                  |
-| ---------------------------- | --------------------------------------------------------------------------------- | ------------------------------- |
-| **Utkalabda** (Utkaliya San) | Odia era year: CE − 592 / − 593                                                   | Sunia (Bhadraba Shukla Dwadasi) |
-| **Shakabda**                 | Shaka era year: CE − 78 / − 79                                                    | Chaitra Shukla Pratipada        |
-| **Solar month**              | Sidereal sign the Sun is in (Lahiri ayanamsa); day 1 = Sankranti day              | 1 Mesha (13/14 April)           |
-| **Lunar month**              | Purnimanta (full moon to full moon), with adhika months detected                  | —                               |
-| **Tithi**                    | Lunar day in force at sunrise in Puri; a _kshaya_ tithi goes to the day it begins | —                               |
-| **Anka**                     | Gajapati regnal year; skips 1, numbers ending in 6, and ending in 0 except 10     | Sunia                           |
-| **Bara** (day of the week)   | Rabibara (Sunday) to Sanibara (Saturday), with the English name alongside         | —                               |
+| Calendar                                  | What it is                                                                        | Year starts on                          |
+| ----------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------- |
+| **Utkalabda** (Utkaliya San)              | Odia era year: CE − 592 / − 593                                                   | Sunia (Bhadraba Shukla Dwadasi)         |
+| **Shakabda** (Shaka Samvat)               | Lunisolar Shaka era year of the panji: CE − 78 / − 79                             | Chaitra Shukla Pratipada                |
+| **Saka civil** (Indian National Calendar) | Fixed solar calendar of India: CE − 78 / − 79                                     | 1 Chaitra (22 March; 21 in a leap year) |
+| **Solar month**                           | Sidereal sign the Sun is in (Lahiri ayanamsa); day 1 = Sankranti day              | 1 Mesha (13/14 April)                   |
+| **Lunar month**                           | Purnimanta (full moon to full moon), with adhika months detected                  | —                                       |
+| **Tithi**                                 | Lunar day in force at sunrise in Puri; a _kshaya_ tithi goes to the day it begins | —                                       |
+| **Anka**                                  | Gajapati regnal year; skips 1, numbers ending in 6, and ending in 0 except 10     | Sunia                                   |
+| **Bara** (day of the week)                | Rabibara (Sunday) to Sanibara (Saturday), with the English name alongside         | —                                       |
 
 Solar months pair with lunar month names as almanacs print them:
 Mesha–Baisakha, Vrusha–Jyestha, Mithuna–Asadha, Karkata–Srabana,
@@ -269,14 +328,15 @@ anka_year("07-07-1970", inclusive_end=True)  # 15 (Birakisore Deva III)
 
 **Historical date support range**
 
-- Utkalabda, Shakabda, solar and lunar dates: **1 CE to 6782 CE**.
+- Utkalabda, Shakabda, Saka civil, solar and lunar dates: **1 CE to 6782 CE**.
 - Anka: only from **14-02-1926** (earliest reign in `GAJAPATI_REIGNS`).
   Add earlier Gajapatis at the start of that list to go further back.
 
 **Accuracy expectations**
 
 - **Trusted range: roughly 1800–2100.** Error grows outside it because the
-  ayanamsa is linear and the series are truncated.
+  ayanamsa is linear and the series are truncated. Saka civil dates are pure
+  arithmetic and exact across the whole supported range.
 - Checked against published dates: Sunia 2011 and 2022–2026; Chaitra Shukla
   Pratipada 2019–2027. Not every year has been compared with a printed panji.
 - Printed panjis can differ by a day near a boundary (different constants,
@@ -312,6 +372,7 @@ odia-panji/
 │   ├── odia_to_english.py   # Utkalabda + solar/lunar date -> Gregorian
 │   ├── anka_to_english.py   # Anka + solar/lunar date -> Gregorian
 │   ├── anka.py              # Anka numbering rules
+│   ├── saka_civil.py        # Indian National Calendar (Saka civil), both ways
 │   ├── astronomy.py         # Sun, Moon, ayanamsa, sunrise, sankranti
 │   ├── lunation.py          # tithis, new moons, lunar-month naming
 │   ├── julian_day.py        # Gregorian <-> Julian Day
@@ -380,6 +441,7 @@ there. Changes are listed in the
 
 - [Odia calendar, Wikipedia](https://en.wikipedia.org/wiki/Odia_calendar)
 - [Anka year, Wikipedia](https://en.wikipedia.org/wiki/Anka_year)
+- [Indian national calendar, Wikipedia](https://en.wikipedia.org/wiki/Indian_national_calendar)
 - Jean Meeus, _Astronomical Algorithms_, 2nd ed.
 - NOAA Solar Calculator
 

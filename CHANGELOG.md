@@ -6,24 +6,43 @@ The project follows [Semantic Versioning](https://semver.org/):
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-10-14
+
+### Added
+
+- Indian National Calendar (Saka civil) support in the new `saka_civil` module:
+  `saka_civil_date()`, `english_date_from_saka_civil()`, `saka_civil_new_year()`,
+  `is_saka_civil_leap_year()` and `saka_civil_month_lengths()`.
+- `SakaCivilDate` result type and `SAKA_CIVIL_*` constants.
+- `convert()` now returns `saka_civil_year`, `saka_civil_month` and `saka_civil_day`.
+- Tests, an example script (`examples/saka_civil_conversion.py`) and a README section.
+
+### Changed
+
+- `shaka_year()` docstring and README now state that Shakabda is the lunisolar
+  Shaka Samvat of the panji, distinct from the Saka civil calendar.
+
 ## [0.3.2] - 2026-10-14
 
-### Changed 
+### Changed
+
 - nothing.
 
 ## [0.3.1] - 2026-10-14
 
-### Changed 
+### Changed
+
 - `format_historical()` now includes the day of the week in every style: the English name before the Gregorian date and the Odia bara before the Odia date. Pass `include_day=False` for the previous output.
 
-## [0.3.0] - 2026-10-14 
+## [0.3.0] - 2026-10-14
 
-### Added 
+### Added
+
 - `convert()` now returns `weekday` (e.g. "Sunday") and `bara` (Odia day name, e.g. "Rabibara").
 
-## [0.2.1] - 2026-10-11 
+## [0.2.1] - 2026-10-11
 
-### Changed 
+### Changed
 
 - README updated for `to_english()` and `format_historical()`.
 

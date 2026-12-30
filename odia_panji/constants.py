@@ -368,3 +368,56 @@ MIN_ANKA: int = 2
 ANKA_SKIPPED_LAST_DIGITS: FrozenSet[int] = frozenset({0, 6})
 # ... except for these explicit exceptions.
 ANKA_ALLOWED_EXCEPTIONS: FrozenSet[int] = frozenset({10})
+
+
+# --------------------------------------------------------------------------
+# Indian National Calendar (Saka civil)
+# --------------------------------------------------------------------------
+# Official month names of the national calendar; index 0 = Chaitra.
+SAKA_CIVIL_MONTHS: List[str] = [
+    "Chaitra",
+    "Vaisakha",
+    "Jyaistha",
+    "Asadha",
+    "Sravana",
+    "Bhadra",
+    "Asvina",
+    "Kartika",
+    "Agrahayana",
+    "Pausa",
+    "Magha",
+    "Phalguna",
+]
+# Month lengths in a common year, and in a leap year (Chaitra gains a day).
+SAKA_CIVIL_MONTH_DAYS: Tuple[int, ...] = (
+    30,
+    31,
+    31,
+    31,
+    31,
+    31,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+)
+SAKA_CIVIL_LEAP_MONTH_DAYS: Tuple[int, ...] = (
+    31,
+    31,
+    31,
+    31,
+    31,
+    31,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+)
+# 1 Chaitra as (month, day) in the Gregorian year Saka + 78: 22 March,
+# or 21 March when that Gregorian year is a leap year.
+SAKA_CIVIL_NEW_YEAR: Tuple[int, int] = (3, 22)
+SAKA_CIVIL_LEAP_NEW_YEAR: Tuple[int, int] = (3, 21)

@@ -18,6 +18,7 @@ __all__ = [
     "LunarDate",
     "SolarDate",
     "OdiaConversion",
+    "SakaCivilDate",
 ]
 
 DateLike = Union[str, date, datetime]
@@ -94,6 +95,22 @@ class SolarDate(NamedTuple):
     lunar_equivalent: str
 
 
+class SakaCivilDate(NamedTuple):
+    """A date in the Indian National Calendar (Saka civil calendar).
+
+    Attributes:
+        year: Saka year (CE year - 78 on or after 1 Chaitra, else - 79).
+        month: Month name (e.g. ``"Asvina"``).
+        month_number: 1 (Chaitra) to 12 (Phalguna).
+        day: Day of the month.
+    """
+
+    year: int
+    month: str
+    month_number: int
+    day: int
+
+
 class OdiaConversion(TypedDict):
     """Return type of :func:`~odia_calendar.convert`."""
 
@@ -129,3 +146,6 @@ class OdiaConversion(TypedDict):
     solar_day: int
     solar_month_lunar_equivalent: str
     shakabda: int
+    saka_civil_year: int
+    saka_civil_month: str
+    saka_civil_day: int
