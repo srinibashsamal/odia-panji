@@ -30,7 +30,7 @@ def test_known_solar_dates(raw: str, rashi: str, day: int) -> None:
 
 
 def test_every_rashi_has_its_lunar_equivalent() -> None:
-    pairing = dict(zip(RASHI, SOLAR_MONTH_LUNAR_EQUIVALENTS))
+    pairing = dict(zip(RASHI, SOLAR_MONTH_LUNAR_EQUIVALENTS, strict=True))
     for day in daterange(date(2026, 1, 1), date(2026, 12, 31), 10):
         solar = odia_solar_date(day)
         assert solar.lunar_equivalent == pairing[solar.rashi]
