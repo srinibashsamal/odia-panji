@@ -6,6 +6,13 @@ The project follows [Semantic Versioning](https://semver.org/):
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-30
+
+### Fixed
+
+- `OdiaConversion` was defined twice; the single definition now includes the
+  `weekday` and `bara` keys that `convert()` already returned.
+
 ## [0.4.0] - 2026-10-14
 
 ### Added
