@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Srinibash Samal" }]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = []
 keywords = ["odia", "panji", "calendar", "panchanga", "utkalabda", "anka", "tithi", "odisha"]
 classifiers = [
@@ -49,15 +49,15 @@ addopts = "--doctest-modules"
 
 [tool.ruff]
 line-length = 88
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B"]
 # E501: long doctest output lines are fine; the formatter handles code.
-# UP0xx: keep typing.List / Optional etc. while 3.9 is supported.
+# UP0xx: keep the typing.List / Optional / Union style used across the codebase.
 ignore = ["E501", "UP006", "UP007", "UP035", "UP045"]
 
 [tool.mypy]
-python_version = "3.9"
+python_version = "3.10"
 strict = true
 files = ["odia_panji"]
